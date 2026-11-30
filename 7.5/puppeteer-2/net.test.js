@@ -1,55 +1,65 @@
-const { clickElement, putText, getText } = require("./lib/commands.js");
-const { generateName } = require("./lib/util.js");
+const { clickElement, getText } = require("./lib/commands.js");
 
 let page;
 
 beforeEach(async () => {
   page = await browser.newPage();
   await page.setDefaultNavigationTimeout(0);
+  await page.goto("https://qamid.tmweb.ru/client/index.php");
 });
 
-afterEach(() => {
-  page.close();
+afterEach(async () => {
+  await page.close();
 });
 
-describe("Netology.ru tests", () => {
-  beforeEach(async () => {
-    page = await browser.newPage();
-    await page.goto("https://netology.ru");
-  });
+describe("Cinema ticket booking tests", () => {
+ test("Happy path 1: Book a standard seat", async () => {
+    await clickElement(page, "nav.page-nav > a:nth-child(2)");
+    await clickElement(page, ".movie-seances__time:not(.acceptin-button-disabled)");
+    await page.waitForSelector(".buying-scheme__wrapper");
+    await clickElement(
+      page,
+      ".buying-scheme__chair_standart:not(.buying-scheme__chair_taken)"
+    );
+    await clickElement(page, ".acceptin-button");
+    await clickElement(page, ".acceptin-button");
 
-  test("The first test'", async () => {
-    const title = await page.title();
-    console.log("Page title: " + title);
-    await clickElement(page, "header a + a");
-    const title2 = await page.title();
-    console.log("Page title: " + title2);
-    const pageList = await browser.newPage();
-    await pageList.goto("https://netology.ru/navigation");
-    await pageList.waitForSelector("h1");
-  });
+    const actual = await getText(page, ".ticket__check-title");
+    expect(actual).toContain("Электронный билет");
+  }, 90000);
 
-  test("The first link text 'Медиа Нетологии'", async () => {
-    const actual = await getText(page, "header a + a");
-    expect(actual).toContain("Медиа Нетологии");
-  });
+  test("Happy path 2: Book two standard seats", async () => {
+    await clickElement(page, "nav.page-nav > a:nth-child(2)");
+    await clickElement(page, ".movie-seances__time:not(.acceptin-button-disabled)");
+    await page.waitForSelector(".buying-scheme__wrapper");
 
-  test("The first link leads on 'Медиа' page", async () => {
-    await clickElement(page, "header a + a");
-    const actual = await getText(page, ".logo__media");
-    await expect(actual).toContain("Медиа");
-  });
-});
+    const freeSeats = await page.$$(
+      ".buying-scheme__chair_standart:not(.buying-scheme__chair_taken)"
+    );
+    await freeSeats[0].click();
+    await freeSeats[1].click();
 
-test("Should look for a course", async () => {
-  await page.goto("https://netology.ru/navigation");
-  await putText(page, "input", "тестировщик");
-  const actual = await page.$eval("a[data-name]", (link) => link.textContent);
-  const expected = "Тестировщик ПО";
-  expect(actual).toContain(expected);
-});
+    await clickElement(page, ".acceptin-button");
+    await clickElement(page, ".acceptin-button");
 
-test("Should show warning if login is not email", async () => {
-  await page.goto("https://netology.ru/?modal=sign_in");
-  await putText(page, 'input[type="email"]', generateName(5));
+    const actual = await getText(page, ".ticket__check-title");
+    expect(actual).toContain("Электронный билет");
+  }, 60000);
+
+  test("Sad path: Book button is disabled when selecting a taken seat", async () => {
+    await clickElement(page, "nav.page-nav > a:nth-child(2)");
+    await clickElement(page, ".movie-seances__time:not(.acceptin-button-disabled)");
+    await page.waitForSelector(".buying-scheme__wrapper");
+
+    const takenSeat = await page.$(".buying-scheme__chair_taken");
+    if (takenSeat) {
+      await takenSeat.click();
+    }
+
+    const isDisabled = await page.$eval(
+      ".acceptin-button",
+      (btn) => btn.disabled
+    );
+    expect(isDisabled).toBe(true);
+  }, 60000);
 });
