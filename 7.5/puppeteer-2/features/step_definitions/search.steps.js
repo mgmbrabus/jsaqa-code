@@ -17,7 +17,6 @@ Before(async function () {
   const browser = await puppeteer.launch({
     headless: false,
     slowMo: 50,
-    executablePath: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
   });
   const page = await browser.newPage();
   this.browser = browser;

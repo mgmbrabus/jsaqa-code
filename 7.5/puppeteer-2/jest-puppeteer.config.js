@@ -4,8 +4,6 @@ module.exports = {
         headless: false,
         defaultViewport: null,
         args: ['--start-maximized'], //— используем максимальный размер окна браузера
-        executablePath: "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
-      },
-    
-  };
-  
+    },
+
+};

@@ -1,0 +1,6 @@
+{
+  "retries": 1,
+  "baseUrl": "http://localhost:3000",
+  "viewportWidth": 375,
+  "viewportHeight": 812
+}
