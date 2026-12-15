@@ -1,0 +1,10 @@
+{
+  "valid": {
+    "email": "qamid@qamid.ru",
+    "password": "qamid"
+  },
+  "invalid": {
+    "email": "wrong@qamid.ru",
+    "password": "wrongpassword"
+  }
+}

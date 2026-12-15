@@ -1,0 +1,11 @@
+{
+  "name": "jsaqa-api-tests",
+  "version": "1.0.0",
+  "description": "Integration API tests",
+  "scripts": {
+    "test": "cypress run --browser electron"
+  },
+  "dependencies": {
+    "cypress": "8.7.0"
+  }
+}

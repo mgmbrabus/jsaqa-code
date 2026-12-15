@@ -1,0 +1,17 @@
+{
+  "pageHeader": ".page-header__title",
+  "dayLink": "nav.page-nav > a",
+  "dayNav": ".page-nav__day",
+  "movieSection": ".movie",
+  "movieTitle": ".movie__title",
+  "seanceTime": ".movie-seances__time:not(.acceptin-button-disabled)",
+  "hallWrapper": ".buying-scheme__wrapper",
+  "freeStandardSeat": ".buying-scheme__chair_standart:not(.buying-scheme__chair_taken)",
+  "bookButton": ".acceptin-button",
+  "ticketTitle": ".ticket__check-title",
+  "adminEmail": "[name='email']",
+  "adminPassword": "[name='password']",
+  "adminLoginBtn": ".login__button",
+  "adminHallMovieTitle": ".conf-step__seances-movie-title",
+  "adminMovieTitle": ".conf-step__seances-movie-title"
+}
