@@ -1,5 +1,6 @@
-const selectors = require("../fixtures/selectors.json");
-const loginData = require("../fixtures/loginData.json");
+const loginData = require("../../fixtures/loginData.json");
+const selectors = require("../../fixtures/selectors.json");
+
 
 describe("Admin login tests", () => {
   beforeEach(() => {

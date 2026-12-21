@@ -4,7 +4,14 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "cypress run --browser electron"
+    "test": "cypress run --browser electron",
+    "cy:chrome": "cypress run --browser chrome",
+    "cy:firefox": "cypress run --browser firefox",
+    "cy:edge": "cypress run --browser edge",
+    "cy:parallel:chrome": "cypress run --record --parallel --browser chrome --group \"chrome-stream\"",
+    "cy:parallel:firefox": "cypress run --record --parallel --browser firefox --group \"firefox-stream\"",
+    "cy:group1": "cypress run --browser electron --spec \"cypress/integration/group1/*.spec.js\"",
+    "cy:group2": "cypress run --browser electron --spec \"cypress/integration/group2/*.spec.js\""
   },
   "author": "",
   "license": "ISC",

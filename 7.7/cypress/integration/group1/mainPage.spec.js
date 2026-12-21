@@ -1,4 +1,5 @@
-const selectors = require("../fixtures/selectors.json");
+const selectors = require("../../fixtures/selectors.json");
+
 
 describe("Main page display tests", () => {
   beforeEach(() => {

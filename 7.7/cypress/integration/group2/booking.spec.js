@@ -1,5 +1,6 @@
-const selectors = require("../fixtures/selectors.json");
-const loginData = require("../fixtures/loginData.json");
+const loginData = require("../../fixtures/loginData.json");
+const selectors = require("../../fixtures/selectors.json");
+
 
 describe("Ticket booking using movie title from admin panel", () => {
   it("Should book a seat for a movie scheduled in admin", () => {
